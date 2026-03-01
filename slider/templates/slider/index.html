@@ -1,0 +1,620 @@
+{% extends 'slider/base.html' %}
+{% load static %}
+{% load thumbnail %}
+
+{% block title %}Космическое агентство{% endblock %}
+
+{% block extra_css %}
+<style>
+    body {
+        width: 375px;
+        height: 1599px;
+        opacity: 1;
+        margin: 0;
+        font-family: 'Montserrat', sans-serif;
+        background-color: #0D0F12;
+
+    }
+    /* Мобильный контейнер */
+    .mobile-container {
+        max-width: 375px;
+        margin: 0 auto;
+        box-shadow: 0 0 10px rgba(0,0,0,0.05);
+    }
+    /* Шапка */
+    .header {
+        height: 80px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 0 15px;
+        background: #17191D;
+    }
+    .menu-icon {
+        width: 30px;
+        height: 30px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    .menu-icon i {
+        font-size: 20px;
+        width: 20px;
+        height: 15px;
+        color: #FFFFFF;
+    }
+    .logo {
+        width: 57px;
+        height: 48px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+        font-size: 14px;
+    }
+    .spacer {
+        flex: 1 1 auto;
+    }
+    .btn-login {
+        width: 88px;
+        height: 40px;
+        background-color: #FF342B;
+        color: white;
+        border: none;
+        border-radius: 4px;
+        font-weight: 500;
+        font-size: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-decoration: none;
+    }
+    .btn-login:hover {
+        background-color: #bb2d3b;
+        color: white;
+    }
+    /* Основной блок */
+    .main-content {
+        display: flex;
+        flex-direction: column;
+        padding: 20px 15px;
+        background: #0D0F12;
+        flex-flow: column;
+        padding-top: 45px;
+        padding-right: 20px;
+        padding-bottom: 45px;
+        padding-left: 20px;
+        gap: 45px;   
+    }
+    .first-block {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+
+    }
+    .title-block h1 {
+        font-family: Montserrat;
+        font-weight: 700;
+        font-style: Bold;
+        font-size: 36px;
+        leading-trim: NONE;
+        line-height: 100%;
+        letter-spacing: 2%;
+        text-align: center;
+        color: #FFFFFF;
+    }
+    .text-block {
+        font-family: Montserrat;
+        font-weight: 400;
+        font-style: Regular;
+        font-size: 16px;
+        leading-trim: NONE;
+        line-height: 24px;
+        letter-spacing: 2%;
+        text-align: center;
+        color: #C3CDDD;
+    }
+    .second-block {
+        display: flex;
+        flex-direction: column;
+        gap: 30px;
+
+    }
+    .raws-block {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        width: 100%;
+        height: 346px;
+        margin-bottom: 20px;
+        border-radius: 8px;
+    }
+    .raw-1 {
+        display: flex;
+        flex-direction: row;
+        gap: 10px;
+    }
+    .another-icon-text-block {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        padding-top: 10px;
+        padding-bottom: 10px;
+
+    }
+    .another-icon-text-block img {
+        display: block;
+        width: 48;
+        height: 48;
+        align-self: center;
+    }
+    .text-under-icon {
+        font-family: Montserrat;
+        font-weight: 600;
+        font-style: SemiBold;
+        font-size: 13px;
+        leading-trim: NONE;
+        line-height: 20px;
+        letter-spacing: 2%;
+        text-align: center;
+        color: #FFFFFF;
+    }
+    .earth-image img {
+        width: 100%;
+        height: auto;
+        border-radius: 8px;
+    }
+    /* Слайдер */
+    .slider-section {
+        display: flex;
+        flex-direction: column;
+        gap: 45px;
+        align-items: center;
+        width: 375px;
+        padding-top: 45px;
+        padding-right: 20px;
+        padding-bottom: 45px;
+        padding-left: 20px;
+
+        background: #1F242C;
+
+    }
+    .slider-section h2 {
+        font-family: Montserrat;
+        font-weight: 700;
+        font-style: Bold;
+        font-size: 30px;
+        leading-trim: NONE;
+        line-height: 36px;
+        letter-spacing: 2%;
+        color: #FFFFFF;
+    }
+    .slider-for {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        margin-bottom: 15px;
+    }
+    .slider-for div {
+        width: 340px;
+        height: 200px;
+        border-radius: 4px;
+
+        box-shadow: 0px 20px 50px 0px #00000080;
+    }
+    .slider-for .slick-slide a {
+        display: block;
+        width: 100%;
+        height: 100%;
+    }
+
+    .slider-for .slick-slide img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 4px;
+    }
+    
+    .slider-nav {
+        width: 100%;
+    }
+
+    .slider-nav .slick-slide {
+        width: 80px;
+        height: 80px;
+        margin: 0 5px;
+        cursor: pointer;
+    }
+
+    .slider-nav img {
+        width: 100%;
+        height: 80px;
+        object-fit: cover;
+        border-radius: 4px;
+        opacity: 0.6;
+        transition: opacity 0.2s;
+    }
+
+    .slider-nav .slick-current img {
+        opacity: 1;
+        border: 1px solid #FFFFFF;
+    }
+    .mobile-only {
+        display: flex;
+    }
+    .desktop-only {
+        display: none;
+    }
+    @media (min-width: 600px) {
+        .mobile-container {
+            width: 1440px;
+            margin: 0 auto;
+            background: transparent;
+            box-shadow: none;
+        }
+        .header {
+            display: flex;
+            flex-direction: row;
+            width: 1440px;
+            height: 100px;
+            opacity: 1;
+            gap: 30px;
+            padding-right: 150px;
+            padding-left: 150px;
+            background: #17191D;
+        }
+        .menu {
+            display: flex;
+            flex-direction: row;
+            gap: 45px;
+            opacity: 1;
+        }
+        .menu-item {
+            font-family: Montserrat;
+            font-weight: 600;
+            font-style: SemiBold;
+            font-size: 16px;
+            leading-trim: NONE;
+            line-height: 100%;
+            letter-spacing: 5%;
+            text-transform: uppercase;
+            color: #FFFFFF;
+        }
+        .main-content {
+            display: flex;
+            flex-direction: column;
+            gap: 90px;
+            width: 1440px;
+            padding-top: 90px;
+            padding-right: 150px;
+            padding-bottom: 90px;
+            padding-left: 150px;
+
+        }
+        .first-block{
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .title-block h1{
+            width: 745px;
+            font-family: Montserrat;
+            font-weight: 700;
+            font-style: Bold;
+            font-size: 56px;
+            leading-trim: NONE;
+            line-height: 100%;
+            letter-spacing: 2%;
+            text-align: center;
+        }
+        .text-block {
+            width: 751px;
+            font-family: Montserrat;
+            font-weight: 400;
+            font-style: Regular;
+            font-size: 18px;
+            leading-trim: NONE;
+            line-height: 30px;
+            letter-spacing: 2%;
+            text-align: center;
+        }
+        .another-second-block {
+            width: 1140px;
+            display: flex;
+            flex-direction: row;
+            gap: 30px;
+        }
+        .raws-block {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            width: 100%;
+        }
+        .earth-image img {
+            width: 555px;
+            height: 457px;
+            opacity: 1;
+            border-radius: 4px;
+
+        }
+        .raw-1 {
+            display: flex;
+            flex-direction: row;
+            gap: 30px;
+        }
+        .another-icon-text-block {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            padding: 30px;
+
+        }
+        .another-icon-text-block img {
+            width: 64px;
+            height: 64px;
+        }
+        .text-under-icon {
+            font-family: Montserrat;
+            font-weight: 600;
+            font-style: SemiBold;
+            font-size: 16px;
+            leading-trim: NONE;
+            line-height: 24px;
+            letter-spacing: 2%;
+            text-align: center;
+        }
+        .slider-section {
+            display: flex;
+            flex-direction: column;
+            gap: 60px;
+            width: 1440px;
+            padding-top: 90px;
+            padding-right: 160px;
+            padding-bottom: 90px;
+            padding-left: 160px;
+            color: #1F242C;
+        }
+        .slider-section h2 {
+            font-family: Montserrat;
+            font-weight: 700;
+            font-style: Bold;
+            font-size: 42px;
+            leading-trim: NONE;
+            line-height: 52px;
+            letter-spacing: 2%;
+        }
+        .slider-for {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+        .slider-for div {
+            width: 945px;
+            height: 529.2px;
+            border-radius: 4px;
+        }
+        .slider-for .slick-slide a {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+
+        .slider-for .slick-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 4px;
+        }
+        
+        .slider-nav {
+            width: 100%;
+        }
+
+        .slider-nav .slick-slide {
+            width: 165px;
+            height: 165px;
+            margin: 0 20px;
+            cursor: pointer;
+        }
+
+        .slider-nav img {
+            width: 100%;
+            height: 165px;
+            object-fit: cover;
+            border-radius: 4px;
+            opacity: 0.6;
+            transition: opacity 0.2s;
+        }
+        .slick-prev, .slick-next {
+            width: 48px;
+            height: 48px;
+            padding: 12px;
+            border-radius: 24px;
+            color: #FF342B;
+            z-index: 10;
+        }
+        .mobile-only {
+            display: none;
+        }
+        .desktop-only {
+            display: flex;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="mobile-container">
+    <!-- Шапка -->
+    <header class="header">
+        <div class="menu-icon mobile-only">
+            <i class="bi bi-list"></i>
+        </div>
+        <div class="logo">
+            <img src="{% static 'slider/images/nasa-logo 1.svg'%}">
+        </div>
+        <div class="menu desktop-only">
+            <div class="menu-item">
+                Преимущества
+            </div>
+            <div class="menu-item">
+                Фотографии
+            </div>
+        </div>
+        <div class="spacer mobile-only"></div>
+        <a href="#" class="btn-login">ВХОД</a>
+    </header>
+
+    <!-- Основной контент -->
+    <div class="main-content">
+        <div class="first-block">
+            <div class="title-block">
+                <h1>Космическое агенство</h1>
+            </div>
+            <div class="text-block">
+                <p>Национальное управление по аэронавтике и исследованию космического пространства — ведомство, относящееся к федеральному правительству США и подчиняющееся непосредственно президенту США.</p>
+            </div>
+        </div>
+        <div class="second-block mobile-only">
+
+            <div class="raws-block">
+                <div class="raw-1">
+                    <div class="another-icon-text-block">
+                        <img src="{% static 'slider/images/fa6-solid_shuttle-space.svg'%}">
+                        <div class="text-under-icon">
+                            <p>Спейс шаттлы —пилотируемые корабли</p>
+                        </div>
+                    </div>
+                    <div class="another-icon-text-block">
+                        <img src="{% static 'slider/images/ion_telescope.svg'%}">
+                        <div class="text-under-icon">
+                            <p>Лучшее телескопическое оборудование</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="raw-1">
+                    <div class="another-icon-text-block">
+                        <img src="{% static 'slider/images/bi_moon-stars-fill.svg'%}">
+                        <div class="text-under-icon">
+                            <p>Исследовательские станции на Луне — шаг к новым открытиям!</p>
+                        </div>
+                    </div>
+                    <div class="another-icon-text-block">
+                        <img src="{% static 'slider/images/bxs_medal.svg'%}">
+                        <div class="text-under-icon">
+                            <p>Золотая медаль по научным исследованиям</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="earth-image">
+                <img src="{% static 'slider/images/earth.png'%}">
+            </div>
+        </div>
+
+        <div class="another-second-block desktop-only">
+            <div class="earth-image">
+                <img src="{% static 'slider/images/earth.png'%}">
+            </div>
+
+            <div class="raws-block">
+                <div class="raw-1">
+                    <div class="another-icon-text-block">
+                        <img src="{% static 'slider/images/fa6-solid_shuttle-space.svg'%}">
+                        <div class="text-under-icon">
+                            <p>Спейс шаттлы —пилотируемые корабли</p>
+                        </div>
+                    </div>
+                    <div class="another-icon-text-block">
+                        <img src="{% static 'slider/images/ion_telescope.svg'%}">
+                        <div class="text-under-icon">
+                            <p>Лучшее телескопическое оборудование</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="raw-1">
+                    <div class="another-icon-text-block">
+                        <img src="{% static 'slider/images/bi_moon-stars-fill.svg'%}">
+                        <div class="text-under-icon">
+                            <p>Исследовательские станции на Луне — шаг к новым открытиям!</p>
+                        </div>
+                    </div>
+                    <div class="another-icon-text-block">
+                        <img src="{% static 'slider/images/bxs_medal.svg'%}">
+                        <div class="text-under-icon">
+                            <p>Золотая медаль по научным исследованиям</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Слайдер -->
+    <div class="slider-section">
+        <h2>Фотографии</h2>
+        <!-- Основной слайдер (большие фото) -->
+        <div class="slider-for mb-3">
+            {% for slide in slides %}
+                <div>
+                    <a href="{{ slide.image.url }}" data-fancybox="gallery" data-caption="{{ slide.title }}">
+                        <img src="{{ slide.image.url }}" alt="{{ slide.title }}">
+                    </a>
+                </div>
+            {% empty %}
+                <div>Нет изображений</div>
+            {% endfor %}
+        </div>
+        <!-- Навигационный слайдер (миниатюры) -->
+        <div class="slider-nav">
+            {% for slide in slides %}
+                <div class="px-1">
+                    {% thumbnail slide.image "80x80" crop upscale as thumb %}
+                    <img src="{{ thumb.url }}" alt="{{ slide.title }}">
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+$(document).ready(function(){
+    // Инициализация основного слайдера
+    $('.slider-for').slick({
+        slidesToShow: 1,
+        slidesToScroll: 1,
+        arrows: false,
+        fade: true,
+        asNavFor: '.slider-nav'
+    });
+    // Инициализация навигационного слайдера
+    $('.slider-nav').slick({
+        slidesToShow: 4,
+        slidesToScroll: 1,
+        asNavFor: '.slider-for',
+        dots: false,
+        centerMode: true,
+        focusOnSelect: true,
+        variableWidth: true,
+        arrows: true,
+        responsive: [
+            {
+                breakpoint: 600,
+                settings: {
+                    slidesToShow: 3,
+                    arrows: false
+                }
+            }
+        ]
+    });
+    // Fancybox
+    Fancybox.bind('[data-fancybox="gallery"]', {});
+});
+</script>
+{% endblock %}
